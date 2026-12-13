@@ -1,0 +1,9 @@
+{
+  "name": "AI Limits",
+  "short_name": "Limits",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121316",
+  "theme_color": "#121316"
+}
