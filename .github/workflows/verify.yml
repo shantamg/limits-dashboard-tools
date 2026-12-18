@@ -1,0 +1,30 @@
+name: verify
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: verify/tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: python tests
+        run: |
+          HOME="$(mktemp -d)" || exit 1
+          export HOME
+          python3 -m unittest discover -s tests -q
+      - name: node tests
+        run: |
+          HOME="$(mktemp -d)" || exit 1
+          export HOME
+          node --test tests/*.test.mjs
